@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!--PORTAFOLIO-->
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio ">
+    <meta name="theme-color" content="#0a2351">
+    <title>Portafolio - Juan Sebastián Zapata </title>
+
+    <!--Fuentes de google fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/styles.css">
+
+    <!-- El CSS solo oculta el menú en celular si JavaScript está activo (clase "js")
+         Si el JS fallara, el menú quedaría visible y la página seguiría siendo navegable (mejora progresiva)
+         Va inline y antes de pintar para evitar un parpadeo del menú abierto -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- POR QUÉ defer en <head>? :  el script se descarga en paralelo y se ejecuta cuando el HTML ya existe -->
+    <script src="/script.js" defer></script>
+</head>
+<body>
+
+    <!-- POR QUÉ el enlace de salto: quien navega con teclado o lector de pantalla evita recorrer el menú en cada visita. -->
+    <a class="saltar-enlace" href="#contenido">CONTENIDO PRINCIPAL</a>
+
+    <!-- ============ HERO (ENCABEZADO) ============ -->
+    <header class="encabezado">
+        <!-- POR QUÉ alt descriptivo: tu versión tenía alt="" / alt="c:". El alt debe decir qué se ve. width/height evitan que la página "salte" al cargar. -->
+        <img class="foto-perfil" src="/YO.jpeg" alt="Retrato de Juan Sebastián Zapata, con gafas y camisa polo negra, haciendo gesto de paz con ambas manos" width="960" height="1280" fetchpriority="high">
+        <p class="hero-etiqueta">Portafolio</p>
+        <h1>Juan Sebastián Zapata Rodríguez</h1>
+        <p class="rol">Automatizador Industrial y Aprendiz de Análisis y Desarrollo de Software</p>
+        <p class="hero-resumen">Me apasionan la automatización industrial y la programación, y busco soluciones tecnológicas eficientes a problemas cotidianos.</p>
+
+        <!-- POR QUÉ <a> y no <button>: estos botones navegan a una sección, y eso es un enlace. -->
+        <p class="hero-acciones">
+            <a class="boton" href="#proyectos">Ver proyectos</a>
+            <a class="boton boton-secundario" href="#contacto">Contacto</a>
+        </p>
+
+        <!-- POR QUÉ aria-label: la página puede tener varios <nav>; la etiqueta distingue cuál es el principal. -->
+        <nav aria-label="Navegación principal">
+            <!-- POR QUÉ <button> y no <div>/<span>: es enfocable con Tab y se activa con Enter/Espacio sin código extra.
+                 aria-expanded le dice al lector de pantalla si el menú está abierto o cerrado; aria-controls, qué lista controla.
+                 Los tres palitos del ícono son CSS (aria-hidden) y el texto "Menú" es lo que se anuncia. -->
+            <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="menu-icono" aria-hidden="true"></span>
+                <span>Menú</span>
+            </button>
+            <ul id="menu-principal">
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#proyectos">Proyectos y Retos</a></li>
+                <li><a href="#registro-tabla">Registro y Tabla</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============ CONTENIDO PRINCIPAL ============ -->
+    <!-- POR QUÉ un solo <main> con id: es el contenido único de la página y el destino del enlace de salto. -->
+    <main id="contenido">
+
+        <!-- Sección 1: presentación. POR QUÉ <section> + <h2>: es un bloque temático con su propio título. -->
+        <section id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+            <h2 id="titulo-sobre-mi">Sobre mí</h2>
+            <p>Hola, mi nombre es <strong>Juan Sebastián Zapata Rodríguez</strong>. Actualmente curso el programa de Análisis y Desarrollo de Software (ADSO) en el SENA (Ficha 3534440).</p>
+            <p>Me apasionan la automatización industrial y la programación, y busco soluciones tecnológicas eficientes a problemas cotidianos.</p>
+
+            <!-- POR QUÉ <figure> + <figcaption>: la imagen y su leyenda forman una unidad. En vez de <div> + <p>, el HTML dice qué es cada cosa. -->
+            <figure>
+                <img src="/ADSO.webp" alt="Programación" width="1280" height="1273" loading="lazy">
+                <figcaption>Entorno de desarrollo y programación.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Sección 2: habilidades -->
+        <section id="habilidades" aria-labelledby="titulo-habilidades">
+            <h2 id="titulo-habilidades">Habilidades técnicas</h2>
+            <p>A lo largo de mi formación técnica y tecnológica he adquirido competencias en diversas áreas:</p>
+
+            <h3>Lenguajes y tecnologías</h3>
+            <!-- POR QUÉ <ul>: el orden no importa -->
+            <ul class="lista">
+                <li><strong>Python:</strong> scripts de lógica matemática y automatización.</li>
+                <li><strong>JavaScript:</strong> interactividad básica y desarrollo frontend.</li>
+                <li><strong>HTML5 y CSS3:</strong> estructura semántica y diseño web moderno.</li>
+                <li><strong>Control Numérico (CNC):</strong> manejo de código G.</li>
+            </ul>
+
+            <h3>Metodologías y herramientas</h3>
+            <ol>
+                <li>Control de versiones con Git y GitHub (junto con Copilot).</li>
+                <li>Fundamentos de pruebas de software y marcos de trabajo ágiles (Scrum).</li>
+                <li>Automatización industrial y control automático.</li>
+            </ol>
+        </section>
+
+        <!-- Sección 3: proyectos. POR QUÉ <article>: cada proyecto tiene sentido por sí solo, se podría publicar aparte. -->
+        <section id="proyectos" aria-labelledby="titulo-proyectos">
+            <h2 id="titulo-proyectos">Proyectos y retos destacados</h2>
+
+            <article>
+                <h3>Sistema de triage y lógica en Python</h3>
+                <p>Algoritmos en Python orientados a clasificar y gestionar tareas y procesos lógicos de forma automatizada.</p>
+                <img src="/PYTHON.jpeg" alt="Código en Python que entrena un modelo de bosque aleatorio, junto a una ilustración de brazo robótico" width="555" height="360" loading="lazy">
+            </article>
+
+            <article>
+                <h3>Modelado y mecanizado CNC (Fusion 360)</h3>
+                <p>Diseño 3D de piezas mecánicas de precisión y simulación de trayectorias de herramienta mediante códigos de control numérico.</p>
+                <img src="/FUSION.jpg" alt="Modelo 3D de una turbina de gas en corte, abierto en Autodesk Fusion 360" width="1024" height="576" loading="lazy">
+            </article>
+        </section>
+
+        <!-- Sección 4: formulario + tabla -->
+        <section id="registro-tabla" aria-labelledby="titulo-registro">
+            <h2 id="titulo-registro">Sistema de registro y control</h2>
+
+            <!-- POR QUÉ sin <div> en los campos: cada <label> envuelve su <input>. Así la etiqueta y el campo quedan unidos
+                 (clic en el texto = foco en el campo) y no hace falta for/id ni contenedores extra. -->
+            <form id="formulario-registro" action="#">
+                <h3>Formulario de registro</h3>
+
+                <label class="campo">Nombre completo
+                    <input type="text" name="nombre_completo" id="nombre-completo" autocomplete="name" required>
+                </label>
+
+                <label class="campo">Correo electrónico
+                    <input type="email" name="email" id="email" autocomplete="email" required>
+                </label>
+
+                <label class="campo">Fecha de nacimiento
+                    <input type="date" name="fecha_nacimiento" id="fecha-nacimiento" autocomplete="bday">
+                </label>
+
+                <!-- POR QUÉ <fieldset> + <legend>: agrupa opciones relacionadas y el lector de pantalla anuncia "Género" antes de cada radio. -->
+                <fieldset>
+                    <legend>Género</legend>
+                    <label><input type="radio" name="genero" value="masculino"> Masculino</label>
+                    <label><input type="radio" name="genero" value="femenino"> Femenino</label>
+                    <label><input type="radio" name="genero" value="otro"> Otro / prefiero no decirlo</label>
+                </fieldset>
+
+                <label class="campo">Curso de interés
+                    <select name="curso" id="curso">
+                        <option value="adso">Análisis y Desarrollo de Software</option>
+                        <option value="python">Automatización con Python</option>
+                        <option value="cnc">Control Numérico (CNC)</option>
+                    </select>
+                </label>
+
+                <button type="submit">Enviar registro</button>
+
+                <!-- POR QUÉ role="status": el mensaje de éxito/error se anuncia solo a lectores de pantalla (reemplaza al alert() que bloqueaba la página). -->
+                <p id="mensaje-estado" role="status"></p>
+            </form>
+
+            <hr>
+
+            <h3 id="titulo-tabla">Listado de estudiantes registrados</h3>
+            <!-- POR QUÉ este único <div>: es un contenedor FUNCIONAL, no decorativo. En celular la tabla es más ancha que la pantalla
+                 y necesita su propio scroll horizontal sin romper la tabla. tabindex="0" permite desplazarlo con el teclado. -->
+            <div class="tabla-contenedor" role="region" aria-labelledby="titulo-tabla" tabindex="0">
+                <!-- POR QUÉ sin border="1": el borde es presentación y vive en el CSS. scope="col" indica a qué columna pertenece cada dato. -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">ID estudiante</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Curso</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-estudiantes">
+                        <tr>
+                            <td>101</td>
+                            <td>Juan Sebastián Zapata</td>
+                            <td>zapatametro.sena@gmail.com</td>
+                            <td>ADSO</td>
+                            <td>Activo</td>
+                        </tr>
+                        <tr>
+                            <td>102</td>
+                            <td>Paula Andrea Bolívar</td>
+                            <td>paula@email.com</td>
+                            <td>ADSO</td>
+                            <td>Activo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- POR QUÉ <aside>: contenido complementario, no esencial para entender la página. -->
+        <aside aria-labelledby="titulo-enlaces">
+            <h2 id="titulo-enlaces">Enlaces de interés</h2>
+            <p>Plataforma oficial del SENA para aprendices:
+                <!-- POR QUÉ rel="noopener noreferrer": al abrir en pestaña nueva, la otra página no puede controlar la tuya. -->
+                <a href="https://sena.territorio.la/" target="_blank" rel="noopener noreferrer">Territorium</a>.
+            </p>
+        </aside>
+
+    </main>
+
+    <!-- ============ PIE DE PÁGINA ============ -->
+    <footer class="pie">
+        <p>Juan Sebastián Zapata Rodríguez</p>
+        <!-- POR QUÉ <address>: es la etiqueta semántica para datos de contacto. mailto: abre el correo con un toque. -->
+        <address id="contacto">
+            Contacto: <a href="mailto:zapatametro.sena@gmail.com">zapatametro.sena@gmail.com</a>
+        </address>
+    </footer>
+
+</body>
+</html>

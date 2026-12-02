@@ -1,0 +1,582 @@
+/* =====================================================================
+   PORTAFOLIO — Juan Sebastián Zapata Rodríguez
+   Orden del archivo:
+   1. Variables   2. Base/reset   3. Accesibilidad   4. Hero y nav
+   5. Contenido   6. Listas   7. Imágenes   8. Formulario   9. Tabla
+   10. Pie de página   11. Responsive (tablet/desktop)
+   ENFOQUE "MOBILE-FIRST": los estilos base son para celular y los
+   @media (min-width) los AMPLÍAN para pantallas grandes. Es más
+   simple y más liviano que hacer lo contrario.
+   ===================================================================== */
+
+/* ---------- 1. VARIABLES ----------
+   POR QUÉ: cambiar un color o espacio en UN solo lugar actualiza todo el sitio. */
+:root {
+    /* Paleta azul y amarilla */
+    --azul-oscuro: #0a2351;
+    --azul: #1d4ed8;
+    --azul-claro: #3b82f6;
+    --azul-suave: #eaf2ff;
+    --amarillo: #facc15;
+    --amarillo-oscuro: #eab308;
+    --amarillo-suave: #fff7cc;
+    --verde-estado: #15803d;
+    --texto: #1b2540;
+    --blanco: #ffffff;
+    --borde: #c7d7f5;
+
+    /* Tipografía */
+    --fuente-base: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --fuente-titulos: "Press Start 2P", "Courier New", monospace;
+
+    /* Espaciado (escala consistente) */
+    --espacio-xs: 0.5rem;
+    --espacio-s: 0.8rem;
+    --espacio-m: 1.2rem;
+    --espacio-l: 1.8rem;
+    --espacio-xl: 2.5rem;
+
+    /* Forma y efectos */
+    --radio-s: 10px;
+    --radio-m: 16px;
+    --radio-l: 20px;
+    --sombra: 0 6px 18px rgba(10, 35, 81, 0.12);
+    --ancho-max: 900px;
+    --transicion: 0.2s ease;
+}
+
+/* ---------- 2. BASE / RESET ---------- */
+/* POR QUÉ border-box: width incluye padding y borde, así nada se desborda por sorpresa. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;   /* desplazamiento suave al usar el menú */
+    scroll-padding-top: 1rem;  /* evita que el título quede pegado al borde al saltar a una sección */
+}
+
+body {
+    margin: 0;
+    padding: 0 var(--espacio-s) var(--espacio-l);
+    font-family: var(--fuente-base);
+    font-size: 1rem;           /* rem respeta el tamaño de letra que el usuario configuró */
+    line-height: 1.7;
+    color: var(--texto);
+    background: linear-gradient(180deg, var(--azul-suave) 0%, var(--blanco) 60%) no-repeat;
+    background-color: var(--blanco);
+}
+
+h1, h2, h3 { line-height: 1.3; }
+
+h2 {
+    margin: 0 0 var(--espacio-m);
+    font-family: var(--fuente-titulos);
+    font-size: clamp(0.85rem, 3.2vw, 1.15rem); /* clamp(mín, ideal, máx): crece con la pantalla sin pasarse */
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--azul-oscuro);
+    padding-bottom: var(--espacio-xs);
+    border-bottom: 3px solid var(--amarillo);
+}
+
+h3 { margin: var(--espacio-m) 0 var(--espacio-xs); color: var(--azul); font-size: 1.15rem; }
+strong { color: var(--azul-oscuro); }
+
+a { color: var(--azul); font-weight: 600; }
+a:hover { color: var(--azul-oscuro); background: var(--amarillo-suave); }
+
+/* ---------- 3. ACCESIBILIDAD ---------- */
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+    outline: 3px solid var(--amarillo-oscuro);
+    outline-offset: 3px;
+}
+
+/* Enlace "saltar al contenido": oculto hasta recibir foco con Tab */
+.saltar-enlace {
+    position: absolute;
+    left: var(--espacio-xs);
+    top: -4rem;
+    padding: var(--espacio-xs) var(--espacio-s);
+    background: var(--amarillo);
+    color: var(--azul-oscuro);
+    border-radius: var(--radio-s);
+    z-index: 10;
+}
+.saltar-enlace:focus { top: var(--espacio-xs); }
+
+/* ---------- 4. HERO (ENCABEZADO) Y NAVEGACIÓN ---------- */
+/* POR QUÉ grid con áreas: la foto cambia de lugar (arriba en celular, a la derecha en escritorio)
+   SIN position:absolute, que podía tapar el nombre. */
+.encabezado {
+    display: grid;
+    grid-template-areas:
+        "foto"
+        "etiqueta"
+        "titulo"
+        "rol"
+        "resumen"
+        "acciones"
+        "menu";
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    max-width: var(--ancho-max);
+    min-height: min(72svh, 600px);   /* hero: ocupa buena parte de la primera pantalla */
+    margin: var(--espacio-m) auto;
+    padding: var(--espacio-xl) var(--espacio-m) var(--espacio-m);
+    color: var(--blanco);
+    background: var(--azul-oscuro);  /* color sólido: sobrio, sin degradados */
+    border-top: 6px solid var(--amarillo);
+    border-radius: var(--radio-m);
+    box-shadow: var(--sombra);
+}
+
+.foto-perfil {
+    grid-area: foto;
+    width: 180px;
+    aspect-ratio: 4 / 5;             /* retrato rectangular, más formal que el círculo */
+    height: auto;
+    margin-bottom: var(--espacio-m);
+    object-fit: cover;               /* recorta sin deformar */
+    object-position: center 20%;     /* mantiene el rostro dentro del marco */
+    border: 3px solid var(--amarillo);
+    border-radius: var(--radio-s);
+}
+
+.hero-etiqueta {
+    grid-area: etiqueta;
+    margin: 0 0 var(--espacio-xs);
+    font-family: var(--fuente-titulos);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+}
+
+.encabezado h1 {
+    grid-area: titulo;
+    margin: 0;
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    letter-spacing: -0.01em;
+}
+
+.encabezado h1::after {   /* subrayado decorativo: va en CSS porque no es contenido */
+    content: "";
+    display: block;
+    width: 80px;
+    height: 5px;
+    margin: 0.6rem auto 0;
+    background: var(--amarillo);
+    border-radius: 4px;
+}
+
+.rol {
+    grid-area: rol;
+    margin: var(--espacio-s) 0 var(--espacio-xs);
+    color: var(--amarillo-suave);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.hero-resumen {
+    grid-area: resumen;
+    max-width: 48ch;
+    margin: 0 0 var(--espacio-m);
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-acciones {
+    grid-area: acciones;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espacio-s);
+    margin: 0 0 var(--espacio-l);
+}
+
+.encabezado nav {
+    grid-area: menu;
+    padding-top: var(--espacio-m);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.encabezado nav ul {
+    display: flex;
+    flex-wrap: wrap;           /* los botones bajan de línea si no caben */
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.encabezado nav a {
+    display: inline-block;
+    min-height: 44px;          /* tamaño mínimo cómodo para tocar con el dedo */
+    padding: 0.55rem 1rem;
+    color: var(--blanco);
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    transition: transform var(--transicion), background var(--transicion), color var(--transicion), border-color var(--transicion);
+}
+
+.encabezado nav a:hover,
+.encabezado nav a:focus-visible {
+    color: var(--azul-oscuro);
+    background: var(--amarillo);
+    border-color: var(--amarillo);
+}
+
+/* ---------- 4b. MENÚ HAMBURGUESA ----------
+   Reglas de funcionamiento:
+   - Sin JS (clase .js ausente): el botón no se ve y el menú se muestra completo.
+   - Con JS en celular: el menú está oculto y el botón lo abre/cierra (clase .abierto).
+   - Desde 700px: el botón desaparece y el menú vuelve a ser horizontal. */
+.menu-boton { display: none; }
+
+.js .encabezado nav { width: 100%; }
+
+.js .encabezado .menu-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    padding: 0.55rem 1.2rem;
+    color: var(--blanco);
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: none;
+}
+
+.js .encabezado .menu-boton:hover,
+.js .encabezado .menu-boton[aria-expanded="true"] {
+    color: var(--azul-oscuro);
+    background: var(--amarillo);
+    border-color: var(--amarillo);
+    box-shadow: none;
+}
+
+/* Ícono: una barra + dos pseudo-elementos = tres líneas. Al abrir se transforma en una "X". */
+.menu-icono,
+.menu-icono::before,
+.menu-icono::after {
+    display: block;
+    width: 20px;
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform var(--transicion), background var(--transicion);
+}
+.menu-icono { position: relative; }
+.menu-icono::before,
+.menu-icono::after { content: ""; position: absolute; left: 0; }
+.menu-icono::before { top: -7px; }
+.menu-icono::after { top: 7px; }
+
+.menu-boton[aria-expanded="true"] .menu-icono { background: transparent; }
+.menu-boton[aria-expanded="true"] .menu-icono::before { top: 0; transform: rotate(45deg); }
+.menu-boton[aria-expanded="true"] .menu-icono::after { top: 0; transform: rotate(-45deg); }
+
+/* Menú oculto por defecto en celular (solo si hay JS) y en columna al abrirse */
+.js #menu-principal { display: none; flex-direction: column; align-items: stretch; margin-top: var(--espacio-s); }
+.js #menu-principal.abierto { display: flex; }
+.js #menu-principal a { display: block; text-align: center; }
+
+/* ---------- 4c. BOTONES DEL HERO Y ESCALA ----------
+   POR QUÉ la escala: crecer un poco al señalar y encogerse al presionar da respuesta clara al usuario.
+   - Hover solo en dispositivos con mouse (evita el "hover pegado" en celular).
+   - Foco de teclado y :active funcionan en todos los dispositivos. */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.7rem 1.8rem;
+    color: var(--azul-oscuro);
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--amarillo);
+    border: 2px solid var(--amarillo);
+    border-radius: 999px;
+    transition: transform var(--transicion), background var(--transicion), color var(--transicion), border-color var(--transicion);
+}
+
+.boton-secundario {
+    color: var(--blanco);
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.boton:hover, .boton:focus-visible { color: var(--azul-oscuro); background: var(--blanco); border-color: var(--blanco); }
+
+@media (hover: hover) {
+    .boton:hover,
+    .encabezado nav a:hover,
+    .js .encabezado .menu-boton:hover,
+    button[type="submit"]:hover { transform: scale(1.06); }
+}
+
+.boton:focus-visible,
+.encabezado nav a:focus-visible,
+.menu-boton:focus-visible,
+button[type="submit"]:focus-visible { transform: scale(1.06); }
+
+.boton:active,
+.encabezado nav a:active,
+.menu-boton:active,
+button[type="submit"]:active { transform: scale(0.95); }
+
+/* ---------- 5. CONTENIDO PRINCIPAL ---------- */
+main, .pie { max-width: var(--ancho-max); margin-inline: auto; }
+
+section, aside {
+    margin-bottom: var(--espacio-l);
+    padding: var(--espacio-m);
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-left: 8px solid var(--amarillo);
+    border-radius: var(--radio-m);
+    box-shadow: var(--sombra);
+}
+
+article {
+    margin: var(--espacio-m) 0;
+    padding: var(--espacio-m);
+    background: var(--azul-suave);
+    border-top: 4px solid var(--azul);
+    border-radius: 12px;
+}
+article h3 { margin-top: 0; }
+
+/* ---------- 6. LISTAS ---------- */
+.lista { padding: 0; list-style: none; }
+.lista li { position: relative; padding: 0.35rem 0 0.35rem 1.6rem; }
+.lista li::before {            /* viñeta personalizada */
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.95rem;
+    width: 10px;
+    height: 10px;
+    background: var(--amarillo);
+    border: 2px solid var(--azul);
+    border-radius: 50%;
+}
+
+ol { padding-left: 1.4rem; }
+ol li { padding: 0.2rem 0; }
+ol li::marker { color: var(--azul); font-weight: 700; }
+
+/* ---------- 7. IMÁGENES ---------- */
+/* max-width:100 % + height:auto = la imagen nunca se sale de su contenedor y conserva su proporción */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+figure { margin: var(--espacio-m) 0 0; }
+
+figure img,
+article img {
+    width: 100%;
+    max-width: 320px;
+    border: 3px solid var(--amarillo);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+figcaption { margin-top: 0.4rem; font-size: 0.85rem; font-style: italic; color: var(--azul); }
+
+/* ---------- 8. FORMULARIO ---------- */
+form h3 { margin-top: 0; }
+
+.campo {
+    display: block;
+    margin-bottom: var(--espacio-m);
+    font-weight: 600;
+    color: var(--azul-oscuro);
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 0.3rem;
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+    font-weight: 400;
+    color: var(--texto);
+    background: var(--blanco);
+    border: 2px solid var(--borde);
+    border-radius: var(--radio-s);
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.55);
+}
+
+fieldset {
+    margin: 0 0 var(--espacio-m);
+    padding: 0.8rem 1.1rem;
+    background: var(--azul-suave);
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+}
+
+legend {
+    padding: 2px 12px;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    background: var(--amarillo);
+    border-radius: 999px;
+}
+
+fieldset label {
+    display: block;            /* una opción por línea en celular */
+    padding: 0.35rem 0;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    display: inline-block;
+    width: auto;
+    margin: 0 0.4rem 0 0;
+    accent-color: var(--azul);
+}
+
+button {
+    min-height: 44px;
+    padding: 0.7rem 1.8rem;
+    font: inherit;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    background: var(--amarillo);
+    border: 2px solid var(--amarillo-oscuro);
+    border-radius: 999px;
+    box-shadow: 0 4px 0 var(--amarillo-oscuro);
+    cursor: pointer;
+    transition: transform var(--transicion), background var(--transicion), color var(--transicion), box-shadow var(--transicion);
+}
+
+button:hover {
+    color: var(--blanco);
+    background: var(--azul);
+    border-color: var(--azul-oscuro);
+    box-shadow: 0 4px 0 var(--azul-oscuro);
+    
+}
+
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--azul-oscuro); }
+
+/* Mensaje de estado del formulario (lo escribe script.js) */
+#mensaje-estado { min-height: 1.7em; margin: var(--espacio-s) 0 0; font-weight: 700; color: var(--verde-estado); }
+#mensaje-estado.error { color: #b91c1c; }
+
+hr {
+    height: 4px;
+    margin: var(--espacio-l) 0;
+    border: 0;
+    background: linear-gradient(90deg, var(--azul), var(--amarillo));
+    border-radius: 4px;
+}
+
+/* ---------- 9. TABLA ---------- */
+/* El contenedor hace el scroll horizontal; así la tabla conserva su estructura real en celular. */
+.tabla-contenedor {
+    overflow-x: auto;
+    border: 2px solid var(--azul);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+table { width: 100%; min-width: 560px; border-collapse: collapse; }
+
+th, td { padding: 0.65rem 0.8rem; text-align: left; border: 1px solid var(--borde); }
+
+th {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    background: var(--azul);
+    border-bottom: 4px solid var(--amarillo);
+}
+
+tbody tr:nth-child(even) { background: var(--azul-suave); }
+td:last-child { font-weight: 700; color: var(--verde-estado); }
+
+/* ---------- 10. PIE DE PÁGINA ---------- */
+.pie {
+    margin-top: var(--espacio-l);
+    padding: var(--espacio-m);
+    text-align: center;
+    color: var(--blanco);
+    background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+    border-top: 6px solid var(--amarillo);
+    border-radius: var(--radio-m);
+}
+.pie p, .pie address { margin: 0.2rem 0; font-style: normal; }  /* address viene en cursiva por defecto */
+.pie a { color: var(--amarillo); }
+.pie a:hover { color: var(--azul-oscuro); }
+
+/* ---------- 11. RESPONSIVE ---------- */
+
+/* Tablet y superior (≥ 700px): la foto pasa a la derecha y todo respira más */
+@media (min-width: 700px) {
+    body { padding-inline: var(--espacio-m); }
+
+    .encabezado {
+        grid-template-areas:
+            "etiqueta foto"
+            "titulo   foto"
+            "rol      foto"
+            "resumen  foto"
+            "acciones foto"
+            "menu     menu";
+        grid-template-columns: 1fr auto;
+        justify-items: start;
+        align-items: center;
+        text-align: left;
+        column-gap: var(--espacio-xl);
+        padding: 2.8rem 2.5rem 1.6rem;
+    }
+
+    .foto-perfil { width: 250px; margin: 0; }
+    .encabezado h1::after { margin-left: 0; }
+    .hero-acciones { justify-content: flex-start; }
+    .encabezado nav { justify-self: stretch; }
+    .encabezado nav ul { justify-content: flex-start; }
+
+    /* Escritorio: se oculta el botón y el menú siempre es visible y horizontal */
+    .js .encabezado .menu-boton { display: none; }
+    .js #menu-principal { display: flex; flex-direction: row; align-items: center; margin-top: 0; }
+    .js #menu-principal a { display: inline-block; }
+
+    section, aside { padding: var(--espacio-l); }
+
+    fieldset label { display: inline-block; margin-right: var(--espacio-m); }
+
+    /* Los dos proyectos se muestran lado a lado */
+    #proyectos { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--espacio-m); }
+    #proyectos h2 { grid-column: 1 / -1; }
+}
+
+/* Solo dispositivos con mouse: evita el "hover pegado" al tocar en celular */
+@media (hover: hover) {
+    article { transition: transform var(--transicion), box-shadow var(--transicion); }
+    article:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-top-color: var(--amarillo-oscuro); }
+    tbody tr:hover { background: var(--amarillo-suave); }
+}
+
+/* Respeto a quienes desactivan animaciones en su sistema (mareos, epilepsia, ahorro de batería) */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+    .boton, .encabezado nav a, .menu-boton, button[type="submit"] { transform: none !important; }
+}
