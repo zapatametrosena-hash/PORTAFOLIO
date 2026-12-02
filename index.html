@@ -22,7 +22,7 @@
     <script>document.documentElement.classList.add('js');</script>
 
     <!-- POR QUÉ defer en <head>? :  el script se descarga en paralelo y se ejecuta cuando el HTML ya existe -->
-    <script src="/script.js" defer></script>            
+    <script src="script.js" defer></script>            
 </head>
 <body>
 
@@ -32,7 +32,7 @@
     <!-- ============ HERO (ENCABEZADO) ============ -->
     <header class="encabezado">
         <!-- POR QUÉ alt descriptivo: tu versión tenía alt="" / alt="c:". El alt debe decir qué se ve. width/height evitan que la página "salte" al cargar. -->
-        <img class="foto-perfil" src="/YO.jpeg" alt="Foto principal" width="960" height="1280" fetchpriority="high">
+        <img class="foto-perfil" src="YO.jpeg" alt="Foto principal" width="960" height="1280" fetchpriority="high">
         <p class="hero-etiqueta">Portafolio</p>
         <h1>Juan Sebastián Zapata Rodríguez</h1>
         <p class="rol">Automatizador Industrial y Aprendiz de Análisis y Desarrollo de Software</p>
@@ -75,7 +75,7 @@
 
             <!-- POR QUÉ <figure> + <figcaption>: la imagen y su leyenda forman una unidad. En vez de <div> + <p>, el HTML dice qué es cada cosa. -->
             <figure>
-                <img src="/ADSO.webp" alt="Programación" width="1280" height="1273" loading="lazy">
+                <img src="ADSO.webp" alt="Programación" width="1280" height="1273" loading="lazy">
                 <figcaption>Entorno de desarrollo y programación.</figcaption>
             </figure>
         </section>
@@ -109,13 +109,13 @@
             <article>
                 <h3>Sistema de triage y lógica en Python</h3>
                 <p>Algoritmos en Python orientados a clasificar y gestionar tareas y procesos lógicos de forma automatizada.</p>
-                <img src="/PYTHON.jpeg" alt="Código en Python" width="555" height="360" loading="lazy">
+                <img src="PYTHON.jpeg" alt="Código en Python" width="555" height="360" loading="lazy">
             </article>
 
             <article>
                 <h3>Modelado y mecanizado CNC (Fusion 360)</h3>
                 <p>Diseño 3D de piezas mecánicas de precisión y simulación de trayectorias de herramienta mediante códigos de control numérico.</p>
-                <img src="/FUSION.jpg" alt="Modelo 3D" width="1024" height="576" loading="lazy">
+                <img src="FUSION.jpg" alt="Modelo 3D" width="1024" height="576" loading="lazy">
             </article>
         </section>
 
